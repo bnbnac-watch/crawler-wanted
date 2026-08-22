@@ -16,6 +16,10 @@ class WantedCrawler(RenderCrawler):
         keyword = params.get("keyword", "SLAM")
         return {
             "url": _SEARCH_URL.format(keyword=keyword),
+            # 원티드는 분석/광고 트래킹이 백그라운드에서 계속 돌아 "networkidle"(요청 500ms 공백)이
+            # 우연에 따라 30초 안에 안 열리기도 한다 — 아래 wait_for가 이미 실제 콘텐츠 등장을
+            # 정확히 감지하므로, goto 단계는 결정적으로 한 번에 끝나는 "load"면 충분하다.
+            "wait_until": "load",
             "wait_for": _JOB_SELECTOR,
         }
 
